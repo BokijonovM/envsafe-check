@@ -1,5 +1,5 @@
 {
-  "name": "envsafe-check",
+  "name": "@bokijonovm/envsafe-check",
   "version": "0.1.0",
   "description": "Find missing, unused, duplicate and empty environment variables before you deploy.",
   "keywords": [
@@ -60,5 +60,8 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

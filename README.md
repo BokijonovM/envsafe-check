@@ -34,13 +34,19 @@ Find missing, unused, duplicate and empty environment variables before you deplo
 Run it without installing:
 
 ```bash
-npx envsafe-check
+npx @bokijonovm/envsafe-check
 ```
 
 Or add it to a project:
 
 ```bash
-npm install --save-dev envsafe-check
+npm install --save-dev @bokijonovm/envsafe-check
+```
+
+The installed command is `envsafe-check`, so package scripts can use the short name:
+
+```json
+{ "scripts": { "check-env": "envsafe-check" } }
 ```
 
 Requires Node.js 18.3 or later.
@@ -50,12 +56,12 @@ Requires Node.js 18.3 or later.
 Run it from the project root, where your `.env.example` lives:
 
 ```bash
-npx envsafe-check                                            # .env.example, .env and .env.local
-npx envsafe-check --env .env.production                      # check a specific file
-npx envsafe-check --env .env --env .env.production           # layer files; later ones win
-npx envsafe-check --example config/example.env               # use another example file
-npx envsafe-check --strict                                   # also fail on unused variables
-npx envsafe-check --json                                     # machine-readable output
+npx @bokijonovm/envsafe-check                                   # .env.example, .env and .env.local
+npx @bokijonovm/envsafe-check --env .env.production             # check a specific file
+npx @bokijonovm/envsafe-check --env .env --env .env.production  # layer files; later ones win
+npx @bokijonovm/envsafe-check --example config/example.env      # use another example file
+npx @bokijonovm/envsafe-check --strict                          # also fail on unused variables
+npx @bokijonovm/envsafe-check --json                            # machine-readable output
 ```
 
 | Option             | Description                                                            |
@@ -78,7 +84,7 @@ npx envsafe-check --json                                     # machine-readable 
 ### In CI
 
 ```yaml
-- run: npx envsafe-check
+- run: npx @bokijonovm/envsafe-check
 ```
 
 CI usually has no `.env` or `.env.local`. The local checks are then skipped, and the check that every variable is documented in `.env.example` still runs.
@@ -147,7 +153,7 @@ Source is parsed into a syntax tree, so comments and strings never produce false
 ## Programmatic use
 
 ```ts
-import { checkProject } from 'envsafe-check';
+import { checkProject } from '@bokijonovm/envsafe-check';
 
 const { issues } = checkProject({ cwd: 'packages/api', env: ['.env.production'] });
 ```
