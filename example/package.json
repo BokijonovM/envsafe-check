@@ -1,0 +1,8 @@
+{
+  "name": "envsafe-check-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-env": "envsafe-check"
+  }
+}

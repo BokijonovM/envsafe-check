@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# The example project ships a fake local env file on purpose.
+!example/.env.local

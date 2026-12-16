@@ -1,0 +1,64 @@
+{
+  "name": "envsafe-check",
+  "version": "0.1.0",
+  "description": "Find missing, unused, duplicate and empty environment variables before you deploy.",
+  "keywords": [
+    "env",
+    "dotenv",
+    "environment-variables",
+    "env-example",
+    "cli",
+    "lint",
+    "ci"
+  ],
+  "license": "MIT",
+  "author": "Muhsinjon Bokijonov",
+  "homepage": "https://github.com/BokijonovM/envsafe-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BokijonovM/envsafe-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BokijonovM/envsafe-check/issues"
+  },
+  "type": "module",
+  "bin": {
+    "envsafe-check": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.3.0"
+  },
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.20",
+    "ignore": "^7.0.18"
+  },
+  "devDependencies": {
+    "@babel/types": "^7.29.20",
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^18.19.130",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
